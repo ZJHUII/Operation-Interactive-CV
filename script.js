@@ -1,94 +1,124 @@
-const portfolioData = {
-  profile: {
-    lead: "我相信设计不是给答案加上一层漂亮的包装，而是找到那个真正值得被解决的问题。",
-    bio: "过去六年里，我和早期团队、文化机构以及有远见的品牌一起工作。从策略到落地，从一张海报到一整套数字体验，我喜欢在不同尺度之间来回切换。",
-    email: "hello@linxia.studio",
-    meta: [
-      ["Currently", "Independent / 2020—"],
-      ["Previously", "Studio N°8 / 2018—20"],
-      ["Based in", "Shanghai, CN"]
-    ]
-  },
-  projects: [
-    { title: "lamp", client: "Noma Objects", type: "Branding", category: "brand", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85" },
-    { title: "Common Ground", client: "Tideway Foundation", type: "Digital", category: "digital", image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85" },
-    { title: "An ode to the everyday", client: "KIN Magazine", type: "Branding", category: "brand", image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85" },
-    { title: "Field Notes", client: "Atlas / App", type: "Digital", category: "digital", image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85" },
-    { title: "Small rituals", client: "Mori Tea House", type: "Space", category: "space", image: "https://images.unsplash.com/photo-1541178735493-479c1a27ed24?auto=format&fit=crop&w=1200&q=85" },
-    { title: "Good things take time", client: "Sunday Studio", type: "Digital", category: "digital", image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1200&q=85" }
-  ],
-  notes: [
-    { date: "18.06.26", title: "On making room for the unfinished", tag: "Process / 04 min" },
-    { date: "02.05.26", title: "The quiet power of a good constraint", tag: "Thinking / 06 min" },
-    { date: "11.02.26", title: "A field guide to noticing things", tag: "Life / 03 min" }
-  ]
-};
+const aboutTrigger = document.querySelector('.about-trigger');
+const aboutSkills = document.querySelector('.about-skills');
+const aboutSection = document.querySelector('.about-page-section');
+const photographyTrigger = document.querySelector('.photography-trigger');
+const photoGallery = document.querySelector('.photo-gallery');
+document.querySelector('.contact-link')?.remove();
+const skillsNav = document.querySelector('a.nav-capsule[href="#skills"]');
+if (skillsNav) skillsNav.innerHTML = '<span>03</span>Languages &amp; Skills';
 
-const projectGrid = document.querySelector("#project-grid");
-const notesList = document.querySelector("#notes-list");
-
-function renderProfile() {
-  const lead = document.querySelector("#profile-lead");
-  const bio = document.querySelector("#profile-bio");
-  const link = document.querySelector("#profile-link");
-  const meta = document.querySelector("#profile-meta");
-
-  if (!lead || !bio || !link || !meta) return;
-
-  lead.textContent = portfolioData.profile.lead;
-  bio.textContent = portfolioData.profile.bio;
-  link.href = `mailto:${portfolioData.profile.email}`;
-  meta.innerHTML = portfolioData.profile.meta.map(item => `<span>${item[0]}<br><b>${item[1]}</b></span>`).join("");
-}
-
-function renderProjects(filter = "all") {
-  if (!projectGrid) return;
-
-  const projects = portfolioData.projects.filter(project => filter === "all" || project.category === filter);
-  projectGrid.innerHTML = projects.map((project) => `
-    <article class="project-card">
-      <div class="project-art">
-        <span class="project-number">0${portfolioData.projects.indexOf(project) + 1}</span>
-        <img src="${project.image}" alt="${project.title}" loading="lazy">
-      </div>
-      <div class="project-info">
-        <div><div class="project-title">${project.title}</div><div class="project-client">${project.client}</div></div>
-        <div class="project-type">${project.type} ↗</div>
-      </div>
-    </article>`).join("");
-}
-
-function renderNotes() {
-  if (!notesList) return;
-
-  notesList.innerHTML = portfolioData.notes.map(note => `
-    <a class="note-row" href="#notes">
-      <span class="note-date">${note.date}</span><span class="note-title">${note.title}</span><span class="note-tag">${note.tag} ↗</span>
-    </a>`).join("");
-}
-
-const filterButtons = document.querySelectorAll(".filter-button");
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    const activeButton = document.querySelector(".filter-button.is-active");
-    if (activeButton) activeButton.classList.remove("is-active");
-    button.classList.add("is-active");
-    renderProjects(button.dataset.filter);
-  });
+if (aboutTrigger) aboutTrigger.addEventListener('click', () => {
+  const isOpen = aboutSkills.classList.toggle('is-visible');
+  aboutTrigger.setAttribute('aria-expanded', String(isOpen));
+  aboutSection.classList.toggle('is-about-open', isOpen);
+  if (!isOpen) { photoGallery.classList.remove('is-visible'); photographyTrigger.setAttribute('aria-expanded', 'false'); }
+});
+if (photographyTrigger) photographyTrigger.addEventListener('click', () => {
+  const isOpen = photoGallery.classList.toggle('is-visible');
+  photographyTrigger.setAttribute('aria-expanded', String(isOpen));
 });
 
-const menuButton = document.querySelector(".menu-button");
-const navigation = document.querySelector(".main-nav");
-if (menuButton && navigation) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("is-open", !isOpen);
-  });
+const characters = document.querySelectorAll('.character');
+const capsules = [...document.querySelectorAll('.nav-capsule')];
+const experienceCharacter = document.querySelector('.experience-character-link');
+const experienceMini = experienceCharacter?.querySelector('.experience-character-mini');
+const experienceEntries = document.querySelectorAll('#experience .cv-list article');
+if (experienceEntries[1]) {
+  const previousRole = experienceEntries[1];
+  previousRole.querySelector('span').textContent = '08/2025';
+  previousRole.querySelector('strong').textContent = 'Advertising Content Planning';
+  previousRole.querySelector('p').innerHTML = "1. Brand Content Operations: Managed Scorpify's promotional content and cross-platform strategies across Instagram, TikTok and Amazon, enhancing brand visibility and product appeal.<br>2. Project Coordination &amp; Execution: Independently produced 30+ promotional videos, managing end-to-end production from creative planning and filming to photo retouching and video editing, ensuring timely delivery.<br>3. Commercial Visual Marketing: Transformed product selling points into compelling promotional visuals through creative styling and visual storytelling, supporting social media campaigns and e-commerce listings.";
 }
+const experienceList = document.querySelector('#experience .cv-list');
+if (experienceList && !experienceList.querySelector('[data-extra-experience]')) {
+  const extraExperience = document.createElement('article');
+  extraExperience.dataset.extraExperience = 'true';
+  extraExperience.innerHTML = `<span>07/2024 – 08/2024</span><strong>New Media Operations Specialist</strong><p>1. Social Media Operations &amp; Content Planning: Managed social media operations and content strategies, developing promotional plans based on consumer needs, product positioning and market trends to enhance brand visibility and audience reach.<br>2. Advertising Campaigns &amp; Project Coordination: Coordinated 10+ advertising campaigns, delivering 25+ promotional videos and 40+ marketing assets across creative planning, production and post-production.<br>3. Marketing Analytics &amp; Performance Optimisation: Analysed performance data to optimise content strategies, generating 5,000+ impressions and supporting sales growth and conversions.</p>`;
+  experienceList.appendChild(extraExperience);
+}
+const educationSection = document.querySelector('#education');
+const educationCard = educationSection?.querySelector('.education-card');
+educationSection?.querySelectorAll('.section-kicker').forEach((kicker) => kicker.remove());
+if (educationCard) {
+  educationCard.querySelector('span').textContent = '09/2022-06/2026  |  Guangzhou';
+  educationCard.querySelector('strong').textContent = 'Zhujiang College, South China Agricultural University';
+  educationCard.querySelector('p').innerHTML = 'Bachelor of Fine Arts · Awards: National Youth Photography Contest - Award of Excellence<br>Member of Guangdong Young Photographers Association (GDYPA)';
+  if (!educationSection.querySelector('[data-lingnan-education]')) {
+    const lingnanCard = document.createElement('div');
+    lingnanCard.className = 'education-card';
+    lingnanCard.dataset.lingnanEducation = 'true';
+    lingnanCard.innerHTML = '<span>09/2026 – Present | Hong Kong</span><strong>Lingnan University</strong><p>Master of Science in Arts Technology and Business (MScATB)</p>';
+    educationSection.appendChild(lingnanCard);
+  }
+}
+const skillsSection = document.querySelector('#skills');
+if (skillsSection) {
+  skillsSection.querySelectorAll('.section-kicker').forEach((kicker) => kicker.remove());
+  const skillsHeading = skillsSection.querySelector('h2');
+  if (skillsHeading) skillsHeading.innerHTML = '<span>Languages</span><em>&amp;</em><span>Skills</span>';
+  const skillItems = skillsSection.querySelectorAll('.skill-grid > div');
+  if (skillItems[0]) {
+    skillItems[0].querySelector('strong').textContent = 'English (IELTS 6.0), Cantonese (Native) & Mandarin (Native)';
+  }
+  if (skillItems[1]) {
+    skillItems[1].querySelector('strong').innerHTML = 'Media Operation: Content Strategy &amp; Creative Production, Platform Rules &amp; Operational Expertise, User Empathy &amp; Audience Insight<br>Shooting: Portraiture, Outdoor Portrait Photography, Event &amp; Venue Photography, Product Still-life Photography<br>Post-Production: Photopea / Lightroom / CapCut / Figma (Own equipment: Sony A7C II)';
+  }
+}
+function updateCharacters(x, y) {
+  characters.forEach((character) => {
+    const rect = character.querySelector('.head').getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    // Let the complete eye drift a little with the pointer, while keeping
+    // the pupil's stronger, existing movement inside the white eye socket.
+    const eyeWholeX = Math.max(-2, Math.min(2, (x - centerX) / 180));
+    const eyeWholeY = Math.max(-1.5, Math.min(1.5, (y - centerY) / 180));
+    character.style.setProperty('--eye-whole-x', `${eyeWholeX}px`);
+    character.style.setProperty('--eye-whole-y', `${eyeWholeY}px`);
 
-if (projectGrid || notesList || document.querySelector("#profile-lead")) {
-  renderProjects();
-  renderNotes();
-  renderProfile();
+    // Only the horizontal pointer distance affects the figure's lean.
+    const bodyTilt = Math.max(-4, Math.min(4, (x - centerX) / 75));
+    character.style.setProperty('--body-tilt', `${bodyTilt}deg`);
+    const angle = Math.atan2(y - centerY, x - centerX);
+    const distance = Math.min(4, Math.hypot(x - centerX, y - centerY) / 55);
+    character.style.setProperty('--eye-x', `${Math.cos(angle) * distance}px`);
+    character.style.setProperty('--eye-y', `${Math.sin(angle) * distance}px`);
+  });
+  const aimedAtCapsule = capsules.some((capsule) => {
+    const rect = capsule.getBoundingClientRect();
+    return x >= rect.left - 30 && x <= rect.right + 30 && y >= rect.top - 30 && y <= rect.bottom + 30;
+  });
+  characters.forEach((character) => character.classList.toggle('toward-capsule', aimedAtCapsule));
 }
+function updateExperienceCharacter(x, y) {
+  if (!experienceCharacter || !experienceMini) return;
+  // Use the link's stable position so the hopping face cannot move its own hover target.
+  const rect = experienceCharacter.getBoundingClientRect();
+  const radius = experienceMini.offsetWidth / 2;
+  const centerX = rect.left + radius;
+  const centerY = rect.top + radius;
+  const miniEyeX = Math.max(-1.2, Math.min(1.2, (x - centerX) / 110));
+  const miniEyeY = Math.max(-0.9, Math.min(0.9, (y - centerY) / 110));
+  experienceCharacter.style.setProperty('--mini-eye-x', `${miniEyeX}px`);
+  experienceCharacter.style.setProperty('--mini-eye-y', `${miniEyeY}px`);
+  const overFace = Math.hypot(x - centerX, y - centerY) <= radius * .9;
+  experienceCharacter.classList.toggle('is-happy', overFace);
+}
+document.addEventListener('pointermove', (event) => {
+  updateCharacters(event.clientX, event.clientY);
+  updateExperienceCharacter(event.clientX, event.clientY);
+});
+document.addEventListener('pointerleave', () => characters.forEach((character) => {
+  character.style.setProperty('--eye-x', '0px');
+  character.style.setProperty('--eye-y', '0px');
+  character.style.setProperty('--eye-whole-x', '0px');
+  character.style.setProperty('--eye-whole-y', '0px');
+  character.style.setProperty('--body-tilt', '0deg');
+  character.classList.remove('toward-capsule');
+}));
+document.addEventListener('pointerleave', () => {
+  if (!experienceCharacter) return;
+  experienceCharacter.style.setProperty('--mini-eye-x', '0px');
+  experienceCharacter.style.setProperty('--mini-eye-y', '0px');
+  experienceCharacter.classList.remove('is-happy');
+});

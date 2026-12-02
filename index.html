@@ -1,86 +1,35 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="林夏的个人作品集：品牌、数字产品与空间体验。">
-  <title>Lin Xia / Independent Designer</title>
+  <meta name="description" content="ZHENG Jiahui Personal CV">
+  <title>ZHENG Jiahui Personal CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="返回首页">LX<span>·</span>26</a>
-    <nav class="main-nav" aria-label="主导航">
-      <a href="#work">Selected work</a>
-      <a href="#about">About</a>
-      <a href="#notes">Notes</a>
-      <a href="app.html">App</a>
-    </nav>
-    <a class="contact-link" href="mailto:hello@linxia.studio">Let’s talk <span>↗</span></a>
-    <button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
-  </header>
-
+  <header class="site-header"><a class="brand" href="#top" aria-label="Back to top">Vivi</a><nav class="main-nav" aria-label="Main navigation"><a href="#about-me">About me</a></nav><a class="contact-link" href="mailto:zhengjiauii@gmail.com">Let's talk <span>↗</span></a></header>
   <main id="top">
-    <section class="hero section-shell">
-      <div class="hero-kicker"><span class="live-dot"></span> Available for selected projects · 2026</div>
-      <h1>把复杂的事<br><em>做简单。</em></h1>
-      <div class="hero-bottom">
-        <p class="hero-intro">最近在做的事</p>
-        <div class="scroll-cue"><span>Scroll to explore</span><span class="arrow-down">↓</span></div>
-      </div>
-      <div class="hero-stamp" aria-hidden="true">SELECTED<br>WORK<br><span>✳</span> 2020—26</div>
-    </section>
-
-    <section class="work section-shell" id="work">
-      <div class="section-heading">
-        <span class="section-index">01 / 03</span>
-        <h2>working</h2>
-        <p>一些正在生长的品牌、产品与体验。</p>
-      </div>
-      <div class="filter-bar" role="toolbar" aria-label="作品筛选">
-        <button class="filter-button is-active" data-filter="all">All projects <span>06</span></button>
-        <button class="filter-button" data-filter="brand">Branding <span>02</span></button>
-        <button class="filter-button" data-filter="digital">Digital <span>03</span></button>
-        <button class="filter-button" data-filter="space">Space <span>01</span></button>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
-
-    <section class="about section-shell" id="about">
-      <div class="section-heading">
-        <span class="section-index">02 / 03</span>
-        <h2>A little context</h2>
-        <p>工作之外，也在观察生活里的细小变化。</p>
-      </div>
-      <div class="about-grid">
-        <div class="portrait-wrap"><div class="portrait-placeholder">LX<span>26</span></div><span class="portrait-caption">The person behind the pixels<br>Shanghai / Everywhere</span></div>
-        <div class="about-copy">
-          <p class="lead-copy" id="profile-lead"></p>
-          <p id="profile-bio"></p>
-          <a class="text-link" id="profile-link" href="mailto:hello@linxia.studio">More about me <span>↗</span></a>
-          <div class="about-meta" id="profile-meta"></div>
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-id"><h1 id="hero-title">ZHENG Jiahui</h1><div class="hero-contact" aria-label="Contact details"><a href="mailto:zhengjiauii@gmail.com">zhengjiauii@gmail.com</a><a href="tel:+85284937128">+852 8493 7128</a><span>Tuen Mun, Hong Kong</span></div></div>
+      <div class="character-stage" aria-label="Interactive character navigation">
+        <div class="capsule-stack capsule-stack-left"><a class="nav-capsule" href="#experience"><span>01</span>Professional Experience</a><a class="nav-capsule" href="#education"><span>02</span>Education</a></div>
+        <div class="characters" aria-label="Four characters whose eyes follow the pointer">
+          <div class="character character-purple" aria-hidden="true"><div class="head"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mouth"></i></div><div class="body"></div></div>
+          <div class="character character-orange" aria-hidden="true"><div class="head"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mouth"></i></div><div class="body"></div></div>
+          <div class="character character-black" aria-hidden="true"><div class="head"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mouth"></i></div><div class="body"></div></div>
+          <div class="character character-yellow" aria-hidden="true"><div class="head"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="mouth"></i></div><div class="body"></div></div>
         </div>
-      </div>
+        <div class="capsule-stack capsule-stack-right"><a class="nav-capsule" href="#skills"><span>03</span>Language &amp; Skills</a></div>
+      </div><p class="interaction-hint">move your cursor · choose a capsule</p>
     </section>
-
-    <section class="notes section-shell" id="notes">
-      <div class="section-heading">
-        <span class="section-index">03 / 03</span>
-        <h2>Notes to self</h2>
-        <p>不太规律，但都是真实发生过的想法。</p>
-      </div>
-      <div class="notes-list" id="notes-list"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer section-shell">
-    <div><span class="footer-mark">LX<span>·</span>26</span><p>Designing with curiosity<br>and a little bit of nerve.</p></div>
-    <div class="footer-links"><a href="mailto:hello@linxia.studio">Email ↗</a><a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
-    <div class="footer-end">© 2026 Lin Xia<br>Built with intention</div>
-  </footer>
-  <script src="script.js"></script>
-</body>
-</html>
+    <section class="about-page-section section-shell" id="about-me" aria-labelledby="about-title"><div class="cv-about"><button class="about-trigger" id="about-title" type="button" aria-expanded="false" aria-controls="about-skills">About me <span>(a click of the mouse)</span></button><div class="about-skills" id="about-skills" aria-live="polite"><span>New Media Operations</span><span>AI Technology</span><div class="photography-skill"><span>Photography</span><div class="photography-control"><button class="photography-trigger" type="button" aria-expanded="false" aria-controls="photo-gallery">(click)</button></div></div></div><div class="photo-gallery" id="photo-gallery" aria-label="Photography gallery">
+      <figure><img src="assets/photography/ca2c6f31cfbf9b7c27f42e0c9d34b8bc.jpg" alt="Mist and ferns beneath a conservatory canopy" loading="lazy"></figure><figure><img src="assets/photography/8e3204e7ec83b2e60b11d5f02cecadbe.jpg" alt="Curved glasshouse ceiling above a garden" loading="lazy"></figure><figure><img src="assets/photography/048f7bc2b3408da12106630c67c764b4.jpg" alt="Black swan on dark water" loading="lazy"></figure><figure><img src="assets/photography/ad3e0691ec403117cc14737fc4ba8635.jpg" alt="Statue in front of a traditional building" loading="lazy"></figure><figure><img src="assets/photography/b261e59044282da157dc873f0c4c4539.jpg" alt="Yellow stairway framing a tree" loading="lazy"></figure><figure><img src="assets/photography/860df70842cde63706422f7e3f32d6b3.jpg" alt="Geometric yellow exterior stairwell" loading="lazy"></figure><figure><img src="assets/photography/b3c748d1d3b69799fa87d3f1bd0edde7.jpg" alt="Hong Kong harbour at sunset" loading="lazy"></figure><figure><img src="assets/photography/f83ec5213223f6d3c482588baa0594f7.jpg" alt="Harbour skyline viewed from a ferry at sunset" loading="lazy"></figure></div></div></section>
+    <section class="cv-page section-shell" id="experience" aria-labelledby="experience-title"><p class="section-kicker">page 03 · selected work</p><h2 id="experience-title">Professional<br><em>Experience</em></h2><div class="cv-list"><article><span>09/2026 – Present</span><a class="experience-character-link" href="https://mp.weixin.qq.com/s/drSzSLCQQDtWS0I6OqU27A" target="_blank" rel="noopener noreferrer" aria-label="Click the face to browse the WeChat article"><span class="experience-character-mini" aria-hidden="true"><svg class="experience-face" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g class="experience-face-idle"><path fill="#f0d9c4" d="M100 11C140 10 177 33 184 72c10 48-1 85-29 106-27 20-66 22-98 8C24 171 12 141 13 103 14 61 45 17 100 11Z"/><g class="experience-face-eyes" fill="none" stroke="#100d0d" stroke-width="6.5" stroke-linecap="round"><path d="M58 85h22"/><path d="M119 85h24"/></g><path d="M84 120c-7 14-2 18 7 17 5-1 10-4 13-8" fill="none" stroke="#100d0d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="experience-face-happy"><path fill="#e9bc8b" d="M101 12C142 11 175 28 183 68c10 44-1 81-28 104-24 21-69 25-101 9C22 165 12 132 14 98 16 54 48 14 101 12Z"/><g class="experience-face-eyes" fill="none" stroke="#100d0d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="m55 68 10 3-10 9"/><path d="m116 70-9 7 12 5"/></g><path d="M78 90c10-3 22-3 32 0l-17 49c-1 3-3 3-4 0L78 90Z" fill="#fff9f1" stroke="#100d0d" stroke-width="6" stroke-linejoin="round"/></g></svg></span><span class="experience-character-bubble">Click me to browse the link ↗</span></a><strong>MScATB New Media Operation</strong><p>1. Managed the programme's official WeChat account, overseeing content planning, copywriting and publishing to enhance communication efficiency and student engagement.<br>2. Planned and coordinated 8+ campus events (orientation, academic seminars, cultural exchanges, student networking), reaching 300+ attendees and boosting participation by 25%.<br>3. Served as Lead Photographer, independently handling event photography/videography from pre-production to post-editing for major campus events.</p></article><article><span>2020 — 2022</span><strong>Creative &amp; Content</strong><p>Connecting strategy, storytelling and emerging technology across platforms.</p></article></div></section>
+    <section class="cv-page section-shell" id="education" aria-labelledby="education-title"><p class="section-kicker">page 04 · learning</p><h2 id="education-title"><em>Education</em></h2><div class="education-card"><span>Hong Kong</span><strong>Creative practice &amp; communication</strong><p>A curious, hands-on education shaped by design, technology, photography and the city around me.</p></div></section>
+    <section class="cv-page section-shell" id="skills" aria-labelledby="skills-title"><p class="section-kicker">page 05 · toolkit</p><h2 id="skills-title">Language <em>&amp;</em><br>Skills</h2><div class="skill-grid"><div><span>Languages</span><strong>English · Cantonese · Mandarin</strong></div><div><span>Skills</span><strong>Content strategy · AI technology · Photography · Digital production</strong></div></div></section>
+  </main><script src="script.js"></script>
+</body></html>
